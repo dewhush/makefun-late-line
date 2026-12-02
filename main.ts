@@ -1,4 +1,4 @@
-// Divorce Settlement: writes the entry to /output/entry.txt.
+// Divorce Settlement — entrypoint that writes the one-liner to /output/entry.txt.
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const line =
