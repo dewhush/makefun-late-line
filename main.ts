@@ -1,9 +1,10 @@
-// Divorce Settlement — entrypoint that writes the one-liner to /output/entry.txt.
+// Late-arrival joke writer — one line in, one file out.
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const line =
-  "Sorry I'm late — my alarm clock filed for divorce this morning and took the snooze button in the settlement.";
+const outDir = "/output";
+mkdirSync(outDir, { recursive: true });
 
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", line, "utf8");
-console.log(`wrote ${[...line].length} chars`);
+const lateExcuse = "Sorry I'm late \u2014 my alarm clock filed for divorce this morning and took the snooze button in the settlement.";
+writeFileSync(outDir + "/entry.txt", lateExcuse);
+
+// Blame the alarm clock, not me.
